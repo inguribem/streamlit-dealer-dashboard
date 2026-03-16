@@ -148,3 +148,55 @@ def get_inventory(
     columns = ["vin","year","make","model","trim","price","miles","dealer_name","city","state"]
 
     return [dict(zip(columns,row)) for row in rows]
+
+@router.put("/{vin}")
+def update_vehicle(vin: str, vehicle: dict):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        UPDATE vehicles
+        SET
+            year=%s,
+            make=%s,
+            model=%s,
+            trim=%s,
+            price=%s,
+            miles=%s,
+            dealer_name=%s,
+            city=%s,
+            state=%s
+        WHERE vin=%s
+    """, (
+        vehicle.get("year"),
+        vehicle.get("make"),
+        vehicle.get("model"),
+        vehicle.get("trim"),
+        vehicle.get("price"),
+        vehicle.get("miles"),
+        vehicle.get("dealer_name"),
+        vehicle.get("city"),
+        vehicle.get("state"),
+        vin
+    ))
+
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+    return {"status": "updated"}
+
+@router.delete("/{vin}")
+def delete_vehicle(vin: str):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("DELETE FROM vehicles WHERE vin=%s", (vin,))
+
+    conn.commit()
+    cursor.close()
+    conn.close()
+
+    return {"status": "deleted"}

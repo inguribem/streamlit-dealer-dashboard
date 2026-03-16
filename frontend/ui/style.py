@@ -5,51 +5,36 @@ def load_css():
     st.markdown("""
     <style>
 
-    /* Sidebar */
-    section[data-testid="stSidebar"] {
-        background-color: #111827;
+    /* dropdown text color */
+    div[data-baseweb="select"] span {
+        color: #111 !important;
     }
 
-    section[data-testid="stSidebar"] * {
-        color: #F9FAFB !important;
+    /* dropdown background */
+    div[data-baseweb="popover"] {
+        background-color: white !important;
     }
 
-    /* Buttons */
-    div.stButton > button {
-        background-color: #2563EB;
-        color: white;
+    /* dropdown options text */
+    div[data-baseweb="popover"] * {
+        color: #111 !important;
+    }
+
+    /* selectbox input */
+    .stSelectbox label {
+        color: #EAEAEA !important;
+    }
+
+    /* buttons */
+    .stButton button {
+        color: white !important;
+        background-color: #2563eb !important;
         border-radius: 6px;
         border: none;
-        padding: 8px 16px;
-        font-weight: 500;
     }
 
-    div.stButton > button:hover {
-        background-color: #1D4ED8;
-        color: white;
-    }
-
-    /* Selectbox dropdown */
-    div[data-baseweb="select"] > div {
-        background-color: white !important;
-        color: black !important;
-    }
-
-    /* Selectbox label */
-    label {
-        color: #111827 !important;
-        font-weight: 500;
-    }
-
-    /* Text input */
-    input {
-        color: black !important;
-        background-color: white !important;
-    }
-
-    /* Dropdown menu items */
-    ul[role="listbox"] li {
-        color: black !important;
+    .stButton button:hover {
+        background-color: #1d4ed8 !important;
     }
 
     </style>
