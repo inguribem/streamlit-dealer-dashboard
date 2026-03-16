@@ -15,6 +15,10 @@ st.set_page_config(page_title="Dealer Dashboard", page_icon="🚗", layout="wide
 from ui.style import load_css
 load_css()
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+config_path = os.path.join(BASE_DIR, "config.yaml")
+
 with open("config.yaml") as file:
     config = yaml.load(file, Loader=SafeLoader)
 
